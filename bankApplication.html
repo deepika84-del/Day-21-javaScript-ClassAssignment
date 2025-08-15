@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bank Application</title>
+</head>
+<body>
+    <h1>Bank Application</h1>
+
+    <p id="output"></p>
+
+    <button onclick="depositMoney()">Deposit</button>
+    <button onclick="withdrawMoney()">Withdraw</button>
+    <button onclick="checkBalance()">Check Balance</button>
+    <button onclick="accountDetails()">Account Details</button>
+
+    <script>
+        let accId = prompt("Enter Account ID:");
+        let accName = prompt("Enter Account Name:");
+        let balance = parseFloat(prompt("Enter Initial Amount:"));
+
+        
+        const showMessage = (msg) => {
+            document.getElementById("output").innerHTML = msg;
+        }
+
+        
+        function depositMoney() {
+            let amount = parseFloat(prompt("Enter deposit amount:"));
+            if (!isNaN(amount) && amount > 0) {
+                balance += amount;
+                showMessage(`₹${amount} deposited successfully! New Balance: ₹${balance}`);
+            } else {
+                showMessage("Invalid deposit amount!");
+            }
+        }
+
+        
+        const withdrawMoney = () => {
+            let amount = parseFloat(prompt("Enter withdraw amount:"));
+            if (!isNaN(amount) && amount > 0) {
+                if (amount <= balance) {
+                    balance -= amount;
+                    showMessage(`₹${amount} withdrawn successfully! New Balance: ₹${balance}`);
+                } else {
+                    showMessage("You don't have enough money in the account!");
+                }
+            } else {
+                showMessage("Invalid withdraw amount!");
+            }
+        }
+
+       
+        function checkBalance() {
+            showMessage(`Current Balance: ₹${balance}`);
+        }
+
+        
+        const accountDetails = () => {
+            showMessage(`Account ID: ${accId} <br> Account Name: ${accName} <br> Balance: ₹${balance}`);
+        }
+    </script>
+</body>
+</html>

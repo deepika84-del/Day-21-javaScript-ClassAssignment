@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Count Names Starting with A</title>
+</head>
+<body>
+    <h2>Count Names That Start with 'A'</h2>
+    <p id="ex"></p>
+
+    <script>
+        var students = ["Anna", "Arun", "Bella", "Anita", "Brian","Anu"];
+        var letter = "A";
+        var count = 0;
+
+        for (var i = 0; i < students.length; i++) {
+            if (students[i].startsWith(letter)) {
+                count++;
+            }
+        }
+
+        document.getElementById("ex").innerHTML = 
+            `Number of names starting with '${letter}': ${count}`;
+    </script>
+</body>
+</html>
